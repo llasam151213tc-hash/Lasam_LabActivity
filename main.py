@@ -9,8 +9,6 @@ CSV_FILE = BASE_DIR / "products.csv"
 INVENTORY_FILE = BASE_DIR / "inventory.json"
 TRANSACTIONS_FILE = BASE_DIR / "transactions.json"
 
-
-# Read products from CSV and convert rows into dictionaries
 def load_products():
     products = []
 
@@ -26,9 +24,6 @@ def load_products():
             })
 
     return products
-
-
-# Load saved JSON data
 def load_json(filename, default):
     if not filename.exists():
         return default
@@ -46,23 +41,16 @@ def load_json(filename, default):
         print("Error loading file:", error)
         return default
 
-
-# Save data into JSON
 def save_json(filename, data):
     with open(filename, "w") as file:
         json.dump(data, file, indent=4)
 
-
-# Find product using product ID
 def find_product(products, product_id):
     for product in products:
         if product["product_id"].lower() == product_id.lower():
             return product
 
     return None
-
-
-# Display all available products
 def display_products(products):
     print("\n========== AVAILABLE PRODUCTS ==========")
 
@@ -74,8 +62,6 @@ def display_products(products):
             "Stock:", product["stock"]
         )
 
-
-# Additional function: Calculate discount
 def calculate_discount(total):
     if total >= 10000:
         return 0.15
@@ -86,8 +72,6 @@ def calculate_discount(total):
     else:
         return 0
 
-
-# Purchase multiple products
 def purchase_products(products, transactions):
     cart = []
 
@@ -141,8 +125,7 @@ def purchase_products(products, transactions):
     discount_rate = calculate_discount(total)
     discount_amount = total * discount_rate
     final_total = total - discount_amount
-
-    # Generate receipt
+    
     print("\n========== RECEIPT ==========")
 
     for item in cart:
@@ -163,13 +146,10 @@ def purchase_products(products, transactions):
     if confirm != "y":
         print("Purchase cancelled.")
         return
-
-    # Update product stocks
     for item in cart:
         product = find_product(products, item["product_id"])
         product["stock"] -= item["quantity"]
 
-    # Store transaction
     transaction = {
         "transaction_id": datetime.now().strftime(
             "TXN-%Y%m%d-%H%M%S-%f"
@@ -188,8 +168,6 @@ def purchase_products(products, transactions):
 
     print("Purchase successful!")
 
-
-# Restock existing products
 def restock_product(products):
     display_products(products)
 
@@ -215,8 +193,6 @@ def restock_product(products):
     except ValueError as error:
         print("Invalid restock:", error)
 
-
-# Additional function: Generate sales summary
 def sales_summary(transactions):
     print("\n========== SALES SUMMARY ==========")
 
@@ -240,12 +216,8 @@ def sales_summary(transactions):
     print("Total Items Sold:", total_items)
     print("Total Sales: ₱", total_sales)
 
-
-# Main program
 def main():
 
-    # Use saved inventory if it exists.
-    # CSV is only used for the initial inventory.
     if INVENTORY_FILE.exists():
         products = load_json(INVENTORY_FILE, [])
     else:
