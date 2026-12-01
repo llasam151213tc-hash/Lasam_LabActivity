@@ -1,0 +1,65 @@
+
+[
+    {
+        "transaction_id": "TXN-001",
+        "date": "2026-12-01T10:30:00",
+        "items": [
+            {
+                "product_id": "P001",
+                "product_name": "Keyboard",
+                "price": 750,
+                "quantity": 2,
+                "subtotal": 1500
+            },
+            {
+                "product_id": "P002",
+                "product_name": "Mouse",
+                "price": 450,
+                "quantity": 2,
+                "subtotal": 900
+            }
+        ],
+        "subtotal": 2400,
+        "discount": 120,
+        "total": 2280
+    },
+    {
+        "transaction_id": "TXN-002",
+        "date": "2026-12-01T11:15:00",
+        "items": [
+            {
+                "product_id": "P003",
+                "product_name": "Monitor",
+                "price": 5500,
+                "quantity": 1,
+                "subtotal": 5500
+            }
+        ],
+        "subtotal": 5500,
+        "discount": 550,
+        "total": 4950
+    },
+    {
+        "transaction_id": "TXN-003",
+        "date": "2026-12-01T12:00:00",
+        "items": [
+            {
+                "product_id": "P004",
+                "product_name": "Headset",
+                "price": 1200,
+                "quantity": 2,
+                "subtotal": 2400
+            },
+            {
+                "product_id": "P006",
+                "product_name": "USB Cable",
+                "price": 150,
+                "quantity": 4,
+                "subtotal": 600
+            }
+        ],
+        "subtotal": 3000,
+        "discount": 150,
+        "total": 2850
+    }
+]
